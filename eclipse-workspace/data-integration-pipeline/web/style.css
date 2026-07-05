@@ -1,0 +1,606 @@
+/*
+  style.css — Movie Data Pipeline
+  =================================
+  Design language: cinematic dark theatre.
+  Signature element: film-strip card border using repeating CSS gradient
+  that mimics the sprocket holes on a reel of film.
+
+  Color palette:
+    --bg-deep    : #0D0D0D  (theatre black)
+    --bg-surface : #1A1A2E  (deep navy)
+    --bg-card    : #16213E  (card surface)
+    --accent     : #E94560  (cinema red)
+    --accent-dim : #9B2335  (muted red)
+    --gold       : #F5A623  (star rating gold)
+    --text-main  : #EAE8E4  (warm white)
+    --text-muted : #7A7A8C  (secondary)
+    --border     : #2A2A4A  (subtle divide)
+
+  Typefaces:
+    Display : 'Playfair Display' — editorial, cinematic weight
+    Body    : 'Inter' — clean, readable at small sizes
+    Mono    : 'Courier Prime' — typewriter feel for metadata
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&family=Courier+Prime&display=swap');
+
+/* ── Reset & Base ────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-deep:    #0D0D0D;
+  --bg-surface: #1A1A2E;
+  --bg-card:    #16213E;
+  --accent:     #E94560;
+  --accent-dim: #9B2335;
+  --gold:       #F5A623;
+  --text-main:  #EAE8E4;
+  --text-muted: #7A7A8C;
+  --border:     #2A2A4A;
+  --green:      #2ECC71;
+  --green-dim:  #1A7A45;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────── */
+header {
+  background: linear-gradient(135deg, #0D0D0D 0%, #1A1A2E 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: var(--text-main);
+}
+
+.brand-name span {
+  color: var(--accent);
+}
+
+.header-meta {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: right;
+  line-height: 1.4;
+}
+
+/* ── Hero Section ────────────────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(180deg, #1A1A2E 0%, #0D0D0D 100%);
+  padding: 64px 40px 48px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Film strip decorative lines */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0px, var(--accent) 24px,
+    transparent 24px, transparent 36px
+  );
+}
+
+.hero-eyebrow {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  color: var(--text-main);
+  margin-bottom: 16px;
+}
+
+.hero h1 em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.hero-sub {
+  color: var(--text-muted);
+  font-size: 15px;
+  max-width: 480px;
+  margin: 0 auto 36px;
+}
+
+/* ── Pipeline Status Bar ─────────────────────────────────────────────── */
+.pipeline-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.pipe-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+}
+
+.pipe-step.active {
+  border-color: var(--accent);
+  color: var(--text-main);
+  box-shadow: 0 0 12px rgba(233, 69, 96, 0.2);
+}
+
+.pipe-step.done {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.pipe-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: background 0.3s;
+}
+
+.pipe-step.active .pipe-dot { background: var(--accent); animation: pulse 1.2s infinite; }
+.pipe-step.done  .pipe-dot  { background: var(--green); }
+
+.pipe-arrow {
+  color: var(--border);
+  font-size: 16px;
+  padding: 0 4px;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.7); }
+}
+
+/* ── Fetch Button ────────────────────────────────────────────────────── */
+.btn-fetch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 32px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(233, 69, 96, 0.35);
+  letter-spacing: 0.3px;
+}
+
+.btn-fetch:hover  { background: var(--accent-dim); box-shadow: 0 6px 28px rgba(233, 69, 96, 0.45); }
+.btn-fetch:active { transform: scale(0.98); }
+.btn-fetch:disabled { background: #333; box-shadow: none; cursor: not-allowed; color: #666; }
+
+.btn-icon { font-size: 18px; }
+
+/* ── Console / Log ───────────────────────────────────────────────────── */
+.console-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.console {
+  background: #070710;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 24px 0 0;
+  overflow: hidden;
+}
+
+.console-header {
+  background: var(--bg-surface);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.console-dots span {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+.console-dots span:nth-child(1) { background: #FF5F57; }
+.console-dots span:nth-child(2) { background: #FEBC2E; }
+.console-dots span:nth-child(3) { background: #28C840; }
+
+.console-title {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.console-body {
+  padding: 14px 16px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  min-height: 56px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.log-info    { color: #7A7A8C; }
+.log-send    { color: #63B3ED; }
+.log-ok      { color: var(--green); }
+.log-parse   { color: #F6AD55; }
+.log-done    { color: var(--accent); font-weight: bold; }
+.log-error   { color: #FC8181; }
+
+/* ── Main Content ────────────────────────────────────────────────────── */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 40px 80px;
+}
+
+/* ── Filter Bar ──────────────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.toolbar-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+
+.filter-btn:hover  { border-color: var(--accent); color: var(--text-main); }
+.filter-btn.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+.count-badge {
+  margin-left: auto;
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.count-badge span { color: var(--accent); font-weight: bold; }
+
+/* ── Empty State ─────────────────────────────────────────────────────── */
+#empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+}
+
+#empty-state .empty-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.4; }
+#empty-state p { font-size: 15px; }
+#empty-state small { font-family: 'Courier Prime', monospace; font-size: 11px; }
+
+/* ── Movie Grid ──────────────────────────────────────────────────────── */
+#movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+/* ── Movie Card ──────────────────────────────────────────────────────── */
+/*
+  Signature element: the left border is a film-strip strip using
+  a repeating gradient — visually connects every card to cinema.
+*/
+.movie-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  animation: cardIn 0.4s ease both;
+}
+
+.movie-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 10px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    180deg,
+    #1A1A1A  0px,  #1A1A1A  6px,
+    var(--accent) 6px,  var(--accent) 8px,
+    #1A1A1A  8px,  #1A1A1A 14px
+  );
+}
+
+.movie-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-header {
+  padding: 20px 20px 14px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.movie-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.availability {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.available-yes { background: rgba(46,204,113,0.15); color: var(--green);  border: 1px solid var(--green-dim); }
+.available-no  { background: rgba(233,69,96,0.12);  color: var(--accent); border: 1px solid var(--accent-dim); }
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.meta-sep { color: var(--border); }
+
+.rating-stars {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.rating-val {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* ── Card Body ───────────────────────────────────────────────────────── */
+.card-body {
+  padding: 14px 20px 14px 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.synopsis {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.detail-row {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  font-size: 12px;
+}
+
+.detail-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  min-width: 62px;
+  flex-shrink: 0;
+}
+
+.detail-value {
+  color: var(--text-main);
+}
+
+/* ── Cast ────────────────────────────────────────────────────────────── */
+.cast-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.cast-chip {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── Card Footer ─────────────────────────────────────────────────────── */
+.card-footer {
+  padding: 10px 20px 10px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.movie-id { letter-spacing: 1px; }
+
+.duration-tag {
+  background: rgba(255,255,255,0.04);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* ── XML Preview Panel ───────────────────────────────────────────────── */
+#xml-preview-section {
+  margin-top: 40px;
+}
+
+.section-heading {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+#xml-preview {
+  background: #070710;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  max-height: 320px;
+  overflow-y: auto;
+  white-space: pre;
+  color: var(--text-muted);
+  display: none;
+}
+
+/* XML syntax highlight colors */
+.xml-tag   { color: #E94560; }
+.xml-attr  { color: #F6AD55; }
+.xml-val   { color: #9AE6B4; }
+.xml-text  { color: #EAE8E4; }
+.xml-comment { color: #4A5568; font-style: italic; }
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  header, .hero, .console-wrap, main { padding-left: 20px; padding-right: 20px; }
+  .hero h1 { font-size: 32px; }
+  #movie-grid { grid-template-columns: 1fr; }
+  .pipeline-bar { gap: 6px; }
+  .pipe-arrow { display: none; }
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }

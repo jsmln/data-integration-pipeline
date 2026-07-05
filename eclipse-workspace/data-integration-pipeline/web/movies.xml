@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  movies.xml — Data Source
+  ========================
+  This file is the XML dataset served by the Java HTTP Server.
+  It represents structured metadata about movies.
+
+  Key XML concepts demonstrated here:
+    - Declaration     : <?xml version="1.0" encoding="UTF-8"?>
+    - Root element    : <catalog>
+    - Child elements  : <movie>, <title>, <genre>, etc.
+    - Attributes      : id="M001", available="true"
+    - Nesting         : <cast> contains multiple <actor> elements
+    - CDATA (avoided) : all text is plain encoded UTF-8
+-->
+<catalog>
+
+  <movie id="M001" available="true">
+    <title>Inception</title>
+    <year>2010</year>
+    <genre>Sci-Fi / Thriller</genre>
+    <director>Christopher Nolan</director>
+    <rating>8.8</rating>
+    <duration>148</duration>
+    <language>English</language>
+    <synopsis>A skilled thief is offered a chance to have his criminal record erased if he can successfully perform inception — planting an idea into someone's subconscious.</synopsis>
+    <cast>
+      <actor>Leonardo DiCaprio</actor>
+      <actor>Joseph Gordon-Levitt</actor>
+      <actor>Elliot Page</actor>
+      <actor>Tom Hardy</actor>
+    </cast>
+  </movie>
+
+  <movie id="M002" available="true">
+    <title>Interstellar</title>
+    <year>2014</year>
+    <genre>Sci-Fi / Drama</genre>
+    <director>Christopher Nolan</director>
+    <rating>8.6</rating>
+    <duration>169</duration>
+    <language>English</language>
+    <synopsis>A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival as Earth becomes uninhabitable.</synopsis>
+    <cast>
+      <actor>Matthew McConaughey</actor>
+      <actor>Anne Hathaway</actor>
+      <actor>Jessica Chastain</actor>
+      <actor>Michael Caine</actor>
+    </cast>
+  </movie>
+
+  <movie id="M003" available="false">
+    <title>The Dark Knight</title>
+    <year>2008</year>
+    <genre>Action / Crime</genre>
+    <director>Christopher Nolan</director>
+    <rating>9.0</rating>
+    <duration>152</duration>
+    <language>English</language>
+    <synopsis>Batman raises the stakes in his war on crime as the Joker, a criminal mastermind, unleashes chaos and anarchy upon Gotham City.</synopsis>
+    <cast>
+      <actor>Christian Bale</actor>
+      <actor>Heath Ledger</actor>
+      <actor>Aaron Eckhart</actor>
+      <actor>Maggie Gyllenhaal</actor>
+    </cast>
+  </movie>
+
+  <movie id="M004" available="true">
+    <title>Parasite</title>
+    <year>2019</year>
+    <genre>Thriller / Drama</genre>
+    <director>Bong Joon-ho</director>
+    <rating>8.5</rating>
+    <duration>132</duration>
+    <language>Korean</language>
+    <synopsis>Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.</synopsis>
+    <cast>
+      <actor>Song Kang-ho</actor>
+      <actor>Lee Sun-kyun</actor>
+      <actor>Cho Yeo-jeong</actor>
+      <actor>Choi Woo-shik</actor>
+    </cast>
+  </movie>
+
+  <movie id="M005" available="true">
+    <title>Spirited Away</title>
+    <year>2001</year>
+    <genre>Animation / Fantasy</genre>
+    <director>Hayao Miyazaki</director>
+    <rating>8.6</rating>
+    <duration>125</duration>
+    <language>Japanese</language>
+    <synopsis>During her family's move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, spirits, and monsters — where humans are changed into beasts.</synopsis>
+    <cast>
+      <actor>Daveigh Chase</actor>
+      <actor>Suzanne Pleshette</actor>
+      <actor>Miyu Irino</actor>
+      <actor>Mari Natsuki</actor>
+    </cast>
+  </movie>
+
+  <movie id="M006" available="true">
+    <title>The Godfather</title>
+    <year>1972</year>
+    <genre>Crime / Drama</genre>
+    <director>Francis Ford Coppola</director>
+    <rating>9.2</rating>
+    <duration>175</duration>
+    <language>English</language>
+    <synopsis>The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.</synopsis>
+    <cast>
+      <actor>Marlon Brando</actor>
+      <actor>Al Pacino</actor>
+      <actor>James Caan</actor>
+      <actor>Diane Keaton</actor>
+    </cast>
+  </movie>
+
+  <movie id="M007" available="false">
+    <title>Whiplash</title>
+    <year>2014</year>
+    <genre>Drama / Music</genre>
+    <director>Damien Chazelle</director>
+    <rating>8.5</rating>
+    <duration>107</duration>
+    <language>English</language>
+    <synopsis>A promising young drummer enrolls at a cutthroat music conservatory, where his ambitions and passion are stoked by an abusive instructor.</synopsis>
+    <cast>
+      <actor>Miles Teller</actor>
+      <actor>J.K. Simmons</actor>
+      <actor>Melissa Benoist</actor>
+      <actor>Paul Reiser</actor>
+    </cast>
+  </movie>
+
+  <movie id="M008" available="true">
+    <title>Everything Everywhere All at Once</title>
+    <year>2022</year>
+    <genre>Sci-Fi / Comedy</genre>
+    <director>Daniel Kwan, Daniel Scheinert</director>
+    <rating>7.8</rating>
+    <duration>139</duration>
+    <language>English</language>
+    <synopsis>A middle-aged Chinese immigrant is swept up in an adventure in which she alone can save the world by exploring other universes connecting with the lives she could have led.</synopsis>
+    <cast>
+      <actor>Michelle Yeoh</actor>
+      <actor>Stephanie Hsu</actor>
+      <actor>Ke Huy Quan</actor>
+      <actor>Jamie Lee Curtis</actor>
+    </cast>
+  </movie>
+
+</catalog>

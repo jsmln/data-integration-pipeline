@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!--
+  index.html — Movie Data Integration Pipeline
+  =============================================
+  This is the CLIENT-SIDE entry point of the Data Integration Pipeline.
+
+  Responsibilities:
+    1. Provide the structure (HTML) the user sees
+    2. Load style.css for presentation
+    3. Load script.js which handles the AJAX call via XMLHttpRequest
+
+  What this page does NOT do:
+    - Fetch data on load (user triggers it manually)
+    - Reload when new data arrives (AJAX updates the DOM in-place)
+    - Know anything about the server (that's script.js's job)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineXML — Movie Data Pipeline</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════════════════════════ -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🎬</div>
+        <div class="brand-name">Cine<span>XML</span></div>
+      </div>
+      <div class="header-meta">
+        IT 332 — Integrative Programming<br>
+        Data Integration Pipeline · XMLHttpRequest
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       HERO + FETCH TRIGGER
+  ═══════════════════════════════════════════════════════════════════ -->
+  <section class="hero">
+    <p class="hero-eyebrow">Data Integration Pipeline · Exercise No. 3</p>
+    <h1>Simulating <em>AJAX</em><br>with XMLHttpRequest</h1>
+    <p class="hero-sub">
+      Click Fetch to trigger an asynchronous HTTP request to the Java server,
+      receive an XML response, parse it, and render the data — without reloading the page.
+    </p>
+
+    <!--
+      Pipeline Status Bar
+      Shows the five stages of the AJAX pipeline visually.
+      script.js updates the active/done classes as each stage completes.
+    -->
+    <div class="pipeline-bar">
+      <div class="pipe-step active" id="step-idle">
+        <span class="pipe-dot"></span> IDLE
+      </div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step" id="step-send">
+        <span class="pipe-dot"></span> XHR SEND
+      </div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step" id="step-recv">
+        <span class="pipe-dot"></span> XML RECEIVED
+      </div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step" id="step-parse">
+        <span class="pipe-dot"></span> DOM PARSED
+      </div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step" id="step-render">
+        <span class="pipe-dot"></span> RENDERED
+      </div>
+    </div>
+
+    <!--
+      The Fetch Button — the only user action required.
+      onclick calls fetchMovies() defined in script.js.
+    -->
+    <button class="btn-fetch" id="btn-fetch" onclick="fetchMovies()">
+      <span class="btn-icon">🎬</span>
+      Fetch Movies from Server
+    </button>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       CONSOLE LOG
+       Shows XHR lifecycle events in real time (like browser DevTools)
+  ═══════════════════════════════════════════════════════════════════ -->
+  <div class="console-wrap">
+    <div class="console">
+      <div class="console-header">
+        <div class="console-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="console-title">XMLHttpRequest Console — readyState log</span>
+      </div>
+      <div class="console-body" id="console-body">
+        <!-- script.js appends log lines here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       MAIN CONTENT — Movie Grid
+  ═══════════════════════════════════════════════════════════════════ -->
+  <main>
+
+    <!-- Filter toolbar — genre buttons -->
+    <div class="toolbar">
+      <span class="toolbar-label">Filter</span>
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="Sci-Fi">Sci-Fi</button>
+      <button class="filter-btn" data-filter="Drama">Drama</button>
+      <button class="filter-btn" data-filter="Crime">Crime</button>
+      <button class="filter-btn" data-filter="Animation">Animation</button>
+      <button class="filter-btn" data-filter="Thriller">Thriller</button>
+      <div class="count-badge">Showing <span id="count-val">0</span> movies</div>
+    </div>
+
+    <!-- Empty state — shown before fetch or on error -->
+    <div id="empty-state">
+      <div class="empty-icon">🎞</div>
+      <p>No movies loaded yet.</p>
+      <small>Click "Fetch Movies from Server" above to start the pipeline.</small>
+    </div>
+
+    <!--
+      Movie Grid — populated by script.js after XML is parsed.
+      Each <div class="movie-card"> is built dynamically from XML data.
+    -->
+    <div id="movie-grid"></div>
+
+    <!-- ── XML Preview ──────────────────────────────────────────────── -->
+    <!--
+      Shows the raw XML response received from the server.
+      Demonstrates that the data came as XML and was then parsed.
+      Populated by script.js → showXmlPreview()
+    -->
+    <div id="xml-preview-section">
+      <div class="section-heading">Raw XML Response (from server)</div>
+      <pre id="xml-preview"></pre>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
